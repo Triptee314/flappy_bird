@@ -4,8 +4,8 @@ LDFLAGS = -L./sdl2_local/lib64 -L./sdl2_local/lib -Wl,-rpath,$(CURDIR)/sdl2_loca
 
 all: game
 
-game: main.cpp
-	$(CXX) $(CXXFLAGS) main.cpp -o game $(LDFLAGS)
+game: main.cpp Game.cpp Bird.cpp Pipe.cpp 
+	$(CXX) $(CXXFLAGS) main.cpp Game.cpp Bird.cpp Pipe.cpp -o game $(LDFLAGS)
 
 clean:
 	rm -f game
