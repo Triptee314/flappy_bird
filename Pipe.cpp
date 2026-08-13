@@ -1,13 +1,13 @@
 #include "Pipe.h"
 #include <cstdlib>
 
-Pipe::Pipe(int screenWidth)
-    : x(screenWidth),
-      screenWidth(screenWidth),
+Pipe::Pipe(float startX)
+    : x(startX),
       width(80),
       gapCenterY(300),
-      gapHeight(180),
-      speed(4.0f)
+      gapHeight(240),
+      speed(2.5f),
+      passed(false)
 {
 }
 
@@ -36,11 +36,76 @@ void Pipe::render(SDL_Renderer* renderer)
     SDL_RenderFillRect(renderer, &bottomPipe);
 }
 
-void Pipe::reset()
+void Pipe::reset(float newX)
 {
-    x = screenWidth;
+    x = newX;
+
+    gapCenterY = 150 + rand() % 301;
+    passed=false;
 }
-bool Pipe::isOffScreen()
+
+bool Pipe::isOffScreen() const
 {
     return x + width < 0;
+}
+
+float Pipe::getX() const
+{
+    return x;
+}
+
+SDL_Rect Pipe::getTopRect() const
+{
+    SDL_Rect top;
+    top.x = static_cast<int>(x);
+    top.y = 0;
+    top.w = width;
+    top.h = gapCenterY - gapHeight / 2;
+    return top;
+}
+
+SDL_Rect Pipe::getBottomRect() const
+{
+    SDL_Rect bottom;
+    bottom.x = static_cast<int>(x);
+    bottom.y = gapCenterY + gapHeight / 2;
+    bottom.w = width;
+    bottom.h = 600 - bottom.y;
+    return bottom;
+}
+ 
+bool Pipe::hasPassed() const
+{
+    return passed;
+}
+
+void Pipe::setPassed()
+{
+    passed = true;
+}
+
+
+
+int Pipe::getWidth() const
+{
+    return width;
+}
+
+bool Pipe::collidesWith(const SDL_Rect& birdRect)
+{
+    SDL_Rect top = getTopRect();
+    SDL_Rect bottom = getBottomRect();
+
+    return SDL_HasIntersection(&birdRect, &top) ||
+           SDL_HasIntersection(&birdRect, &bottom);
+}
+
+int Pipe::getGapCenterY() const
+{
+    return gapCenterY;
+}
+
+void Pipe::setGapCenterY(int y)
+{
+    gapCenterY = y;
 }

@@ -1,32 +1,47 @@
 #ifndef PIPE_H
 #define PIPE_H
+#include "Obstacle.h"
 
 #include <SDL2/SDL.h>
 
-class Pipe
+class Pipe : public Obstacle
 {
 private:
     float x;
 
-    int screenWidth;
-
+  
     int width;
 
     int gapCenterY;
 
     int gapHeight;
-
+    bool passed;
     float speed;
 
 public:
-    Pipe(int screenWidth);
+    Pipe(float startX);
 
-    void update();
+    void update() override;
+    void render(SDL_Renderer* renderer) override;
 
-    void render(SDL_Renderer* renderer);
+    bool isOffScreen() const override;
 
-    void reset();
-    bool isOffScreen();
+    float getX() const override;
+    int getWidth() const override;
+
+    bool hasPassed() const override;
+    void setPassed() override;
+
+    void reset(float newX) override;
+
+    bool collidesWith(const SDL_Rect& birdRect) override;
+
+    SDL_Rect getTopRect() const;
+    SDL_Rect getBottomRect() const;
+
+    int getGapCenterY() const;
+    void setGapCenterY(int y);
+
 };
 
 
